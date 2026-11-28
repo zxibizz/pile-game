@@ -3,7 +3,7 @@
 // A box W wide and H tall, y grows downwards, the floor is at y = H. A critter is a disc of one of TOP sizes. The
 // player lets the held one (`cur`) go from HOLD_Y at any x; two of the same size that touch become one of the next
 // size, where they met; two of the biggest vanish. The run ends when something that has already landed stays above
-// LINE for OVER_TIME seconds.
+// LINE for OVER_TIME seconds (lying on something: a critter in the air does not count).
 //
 // The physics is position-based: every step the discs move by their speed, overlaps are pushed apart (a few passes,
 // heavier discs move less), and the speed is what the disc really moved. Nothing bounces, piles stand still. A pass
@@ -15,7 +15,7 @@ export const TOP = RADII.length;
 export const DROPPABLE = [5, 5, 4, 3, 2];   // the sizes that come to the hand (1…), by weight
 export const DT = 1 / 120, OVER_TIME = 2.2, COOLDOWN = 0.42;
 export const TOP_BONUS = 100;
-const G = 42, ITER = 8, GROW = 0.14, MU = 0.5, MAX_V = 60, SLEEP_V2 = 0.02, STILL_STEPS = 90, TOUCH = 0.03;
+const G = 42, ITER = 8, GROW = 0.14, MU = 0.5, MAX_V = 60, SLEEP_V2 = 0.02, STILL_STEPS = 90, TOUCH = 0.03, PUSH_V = 3.5;
 
 export const radius = (level) => RADII[level - 1];
 // points for making a critter of this size: 1, 3, 6, 10 …
@@ -32,9 +32,16 @@ function rnd(g) {
 }
 const DROP_SUM = DROPPABLE.reduce((a, b) => a + b, 0);
 
+// keeps a disc's speed within what this step allows (set in step())
+function calm(b) {
+  const sp = Math.hypot(b.vx, b.vy);
+  if (sp > b.cap) { b.vx *= b.cap / sp; b.vy *= b.cap / sp; }
+  if (b.vy < b.up) b.vy = b.up;
+}
+
 function body(id, level, x, y) {
   const r = radius(level);
-  return { id, level, x, y, px: x, py: y, vx: 0, vy: 0, a: 0, w: 0, r, r0: r, grow: 1, landed: false, age: 0, dead: false, push: 0, hit: false, floor: false, floorPush: 0, wall: 0, fall: 0 };
+  return { id, level, x, y, px: x, py: y, vx: 0, vy: 0, a: 0, w: 0, r, r0: r, grow: 1, landed: false, age: 0, dead: false, push: 0, hit: false, floor: false, floorPush: 0, wall: 0, fall: 0, cap: 0, up: 0 };
 }
 
 export class Game {
@@ -137,7 +144,16 @@ export class Game {
       }
     }
 
-    for (const b of bs) { b.fall = b.vy; b.vx = (b.x - b.px) / h; b.vy = (b.y - b.py) / h; }
+    // The speed is what the disc really moved — but being pushed out of an overlap must not throw it: a critter that
+    // grows after a merge, or is squeezed in a tight pile, would shoot out of the jar. A push alone gives PUSH_V at most.
+    for (const b of bs) {
+      const before = Math.hypot(b.vx, b.vy);
+      b.fall = b.vy; b.vx = (b.x - b.px) / h; b.vy = (b.y - b.py) / h;
+      // faster than before only up to PUSH_V in all (step after step the pushes would add up); nor does a hard
+      // landing bounce it back up
+      b.cap = Math.max(before, PUSH_V); b.up = Math.min(b.fall, -PUSH_V);
+      calm(b);
+    }
 
     // friction: sliding at a contact becomes rolling, as far as the pressure allows
     for (const c of contacts) {
@@ -147,6 +163,7 @@ export class Game {
       const jt = clamp(-vt / (3 / ma + 3 / mb), -MU * jn, MU * jn);
       b.vx += (tx * jt) / mb; b.vy += (ty * jt) / mb; a.vx -= (tx * jt) / ma; a.vy -= (ty * jt) / ma;
       b.w -= (2 * jt) / (mb * b.r); a.w -= (2 * jt) / (ma * a.r);
+      a.hit = b.hit = true;
       this.touch(a); this.touch(b);
     }
     for (const b of bs) {
@@ -160,6 +177,7 @@ export class Game {
         b.w *= 0.98;
       }
       b.floor = false; b.floorPush = 0; b.wall = 0;
+      calm(b);   // friction under a hard push is a push too
       b.w *= 1 - 1.2 * h;
       b.vx *= 1 - 0.3 * h;
       // at rest a pile only trembles: let it stand
@@ -196,7 +214,8 @@ export class Game {
     // the end: something that has landed stays above the line
     let high = false, moving = merged;
     for (const b of this.bodies) {
-      if (b.landed && b.y - b.r < LINE) high = true;
+      // above the line and lying on something: one thrown up or still falling is not the end
+      if (b.landed && b.hit && b.y - b.r < LINE) high = true;
       if (b.grow < 1 || b.vx * b.vx + b.vy * b.vy > SLEEP_V2 * 2 || Math.abs(b.w) > 0.3) moving = true;
     }
     this.still = moving ? 0 : this.still + 1;

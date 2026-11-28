@@ -116,6 +116,32 @@ test('physics: a critter rolls off a bigger one instead of balancing on it', () 
   assert.ok(Math.abs(b.a) > 0.5, 'it turned on the way');
 });
 
+test('physics: nothing is thrown out of the jar — not by a merge growing in a tight pile, not by a hard landing', () => {
+  for (let seed = 1; seed <= 12; seed++) {
+    const g = new Game(seed);
+    let steps = 0, r = seed * 77;
+    while (!g.over && g.drops < 300) {
+      if (g.canDrop() && steps % 66 === 0) { r = (Math.imul(r, 1103515245) + 12345) >>> 0; g.drop(seed % 2 ? botMove(g) : (r / 4294967296) * W); }
+      g.step(); steps++;
+      for (const b of g.bodies) {
+        if (!b.landed) continue;
+        assert.ok(b.y - b.r > -0.5, `seed ${seed}: a critter at ${b.y.toFixed(2)} is leaving the jar`);
+        assert.ok(b.vy > -8, `seed ${seed}: thrown up at ${(-b.vy).toFixed(1)}`);
+      }
+      g.events.length = 0;
+    }
+  }
+});
+
+test('the end: a critter in the air above the line does not end the run', () => {
+  const g = new Game(1);
+  put(g, 6, 5, H - radius(6));
+  const b = put(g, 3, 5, 1.5);
+  b.landed = true;   // as if thrown up from the pile
+  for (let i = 0; i < 40; i++) { b.y = b.py = 1.5; b.vx = b.vy = 0; run(g, 0.1); assert.equal(g.danger, 0); }
+  assert.ok(!g.over);
+});
+
 test('the end: what has landed and stays above the line ends the run; a critter on its way down does not', () => {
   const g = new Game(1);
   // a column of different sizes up to above the line
