@@ -1,0 +1,26 @@
+{
+  "name": "와글와글",
+  "short_name": "와글와글",
+  "description": "동물을 떨어뜨려 같은 동물끼리 합쳐요. 광고 없이 오프라인에서도 됩니다",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4b3b7c",
+  "theme_color": "#4b3b7c",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

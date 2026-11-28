@@ -1,0 +1,26 @@
+{
+  "name": "堆堆乐",
+  "short_name": "堆堆乐",
+  "description": "放下小动物，合并相同的：无广告，可离线游玩",
+  "lang": "zh",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4b3b7c",
+  "theme_color": "#4b3b7c",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
