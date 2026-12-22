@@ -1,11 +1,11 @@
 """The game in Chromium: pwpy e2e/play.py [game-kit checkout]
 
-- the home screen; play shows the held critter; the mouse moves it and a click lets it go where the pointer is;
-- two critters of a size put side by side merge: one bigger critter, the points on the screen;
-- a finger: the critter follows it and is let go where the finger lifts;
+- the home screen; play shows the held sweet; the mouse moves it and a click lets it go where the pointer is;
+- two sweets of a size put side by side merge: one bigger sweet, the points on the screen;
+- a finger: the sweet follows it and is let go where the finger lifts;
 - the run goes on after a reload (the play button), and "start over" in the pause card starts a fresh one;
 - the bot (?bot) plays a run to its end with no errors: the card shows the score, the record is kept;
-- the jar, the next critter and the row of critters fit phones upright and on their side, a tablet and a desktop.
+- the jar, the next sweet and the row of sweets fit phones upright and on their side, a tablet and a desktop.
 The shell itself (offline, update, iPhone window, languages) is checked by game-kit's e2e/shell.py.
 Screenshots: ~/tmp/e2e/pile/.
 """
@@ -22,7 +22,7 @@ OUT = shots(GAME)
 
 # the screen point of a place in the box
 AT = '''([x, y]) => { const L = __pile.L; return [L.bx + x * L.u, L.by + y * L.u]; }'''
-# two critters of size 4 side by side on the floor, and a 2 away from them
+# two sweets of size 4 side by side on the floor, and a 2 away from them
 PAIR = '''async () => { const { H, radius } = await import('./core.js'); const g = __pile.game, cur = g.cur;
   for (const [level, x] of [[4, 3], [4, 3 + 2 * radius(4) - 0.05], [2, 8]]) { g.cur = level; g.cool = 0; const b = g.drop(x); b.y = b.py = H - radius(level); }
   g.cur = cur; g.cool = 0; }'''
@@ -40,17 +40,19 @@ def main():
         page.wait_for_selector('#home:not([hidden])')
         page.wait_for_timeout(400)
         page.screenshot(path=str(OUT / 'home.png'))
+        t, r, k = (page.locator(q).bounding_box() for q in ('#home h1 canvas', '#home .row', '#btnPlay'))
+        c.ok(t['x'] >= 0 and t['x'] + t['width'] <= 390 and t['y'] + t['height'] <= r['y'] + 6 and r['y'] + r['height'] < k['y'], 'the title, the record and the play button do not overlap')
         page.click('#btnPlay')
         page.wait_for_function('__pile.mode === "play"')
         page.wait_for_timeout(900)
         page.screenshot(path=str(OUT / 'hint.png'))
-        c.ok(page.evaluate('__pile.game.bodies.length') == 0 and page.evaluate('__pile.game.canDrop()'), 'play: an empty jar and a critter in the hand')
+        c.ok(page.evaluate('__pile.game.bodies.length') == 0 and page.evaluate('__pile.game.canDrop()'), 'play: an empty jar and a sweet in the hand')
 
         held = page.evaluate('__pile.game.cur')
         x, y = page.evaluate(AT, [7.5, 6])
         page.mouse.move(x, y, steps=3)
         page.wait_for_timeout(100)
-        c.ok(abs(page.evaluate('__pile.aim') - 7.5) < 0.05, 'the mouse moves the held critter')
+        c.ok(abs(page.evaluate('__pile.aim') - 7.5) < 0.05, 'the mouse moves the held sweet')
         page.mouse.down()
         page.mouse.up()
         page.wait_for_timeout(1500)
@@ -64,7 +66,7 @@ def main():
         page.wait_for_timeout(600)
         c.ok(page.evaluate(LEVELS) == '2,5' and page.evaluate('__pile.game.score') == 10, 'two of a size merge into the next one: 10 points')
         c.ok(page.inner_text('#score') == '10', 'the score is shown')
-        c.ok(page.evaluate('__pile.progress.found') == 5, 'the new critter is remembered in the row')
+        c.ok(page.evaluate('__pile.progress.found') == 5, 'the new sweet is remembered in the row')
 
         # a finger: follows, and lets go where it lifts
         cdp = ctx.new_cdp_session(page)
@@ -76,7 +78,7 @@ def main():
         for i in range(1, 6):
             touch('touchMove', x0 + (x1 - x0) * i / 5, y0 + i * 4)
         page.wait_for_timeout(150)
-        c.ok(abs(page.evaluate('__pile.aim') - 5.5) < 0.05 and page.evaluate('__pile.game.drops') == n, 'the critter follows the finger and waits')
+        c.ok(abs(page.evaluate('__pile.aim') - 5.5) < 0.05 and page.evaluate('__pile.game.drops') == n, 'the sweet follows the finger and waits')
         page.screenshot(path=str(OUT / 'finger.png'))
         touch('touchEnd', 0, 0)
         page.wait_for_timeout(200)
@@ -132,7 +134,7 @@ def main():
               const ys = [L.by, L.by + H * L.u, L.next.y - L.next.r, L.next.y + L.next.r, ...L.chain.flatMap((q) => [q.y - L.chainR, q.y + L.chainR])];
               return { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys), hud: r.bottom, u: L.u }; }''')
             c.ok(box['l'] >= 0 and box['r'] <= w and box['b'] <= h and box['t'] >= box['hud'] - 1 and box['u'] >= 14,
-                 f'{name} {w}×{h}: the jar, the next critter and the row fit ({box["u"]:.1f} px per unit)')
+                 f'{name} {w}×{h}: the jar, the next sweet and the row fit ({box["u"]:.1f} px per unit)')
             c.ok(page.evaluate('__pile.game.drops') >= 5, f'{name}: the run goes')
             ctx.close()
         c.ok(not errors, f'no errors in the console: {errors[:3]}')

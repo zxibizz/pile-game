@@ -1,14 +1,14 @@
 {
-  "name": "Gromadka",
-  "short_name": "Gromadka",
-  "description": "Upuszczaj zwierzaki, łącz takie same: bez reklam, działa offline",
+  "name": "Łasuch",
+  "short_name": "Łasuch",
+  "description": "Upuszczaj słodycze, łącz takie same: bez reklam, działa offline",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

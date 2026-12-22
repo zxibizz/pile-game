@@ -1,14 +1,14 @@
 {
-  "name": "やまもり",
-  "short_name": "やまもり",
-  "description": "どうぶつを落として、同じものをくっつけよう。広告なし、オフラインで遊べます",
+  "name": "あまとう",
+  "short_name": "あまとう",
+  "description": "おかしを落として、同じものをくっつけよう。広告なし、オフラインで遊べます",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

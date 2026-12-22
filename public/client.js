@@ -1,13 +1,13 @@
 // The page: screens and input; the rules are in core.js, the drawing in view.js. The shell (window, canvas, sound,
 // saving, updates, languages, settings) comes from kit/.
 //
-// The held critter follows the finger anywhere on the screen and is let go when the finger lifts; a mouse moves it
+// The held sweet follows the finger anywhere on the screen and is let go when the finger lifts; a mouse moves it
 // without a button and lets go with a click; arrows and the space bar do the same. The run is saved at every drop
 // and whenever the page is left, and goes on after the page is closed.
 import { IN_HUB } from './lang.js';   // first: it puts the words into the page
 import { initNav, toHub } from './hubnav.js';
 import { VERSION } from './version.js';
-import { t } from './kit/i18n.js';
+import { t, lang } from './kit/i18n.js';
 import { initShell, makeCanvas, loop, view as win } from './kit/shell.js';
 import { initAudio } from './kit/audio.js';
 import { load, save, remove, loadSettings } from './kit/store.js';
@@ -15,9 +15,10 @@ import { initUpdate, home as updateHome } from './kit/update.js';
 import { addIcons } from './kit/icons.js';
 import { $, on, langSheet, settingsSheet, anySheetOpen, versionLabel } from './kit/ui.js';
 import { perfStrip } from './kit/perf.js';
-import { Game, W, TOP } from './core.js';
+import { Game, W, H, TOP } from './core.js';
 import { botMove } from './bot.js';
 import { createView } from './view.js';
+import { paintTitle } from './shop.js';
 import { sfx } from './sounds.js';
 
 addIcons({
@@ -25,7 +26,7 @@ addIcons({
 });
 const SET_KEY = 'pile.settings', SAVE_KEY = 'pile.save', RUN_KEY = 'pile.run';
 const settings = loadSettings(SET_KEY, { vol: 0.6, music: 0.4, haptic: true });
-// found: the biggest critter ever met (the row under the jar shows them)
+// found: the biggest sweet ever met (the row under the jar shows them)
 const progress = { best: 0, runs: 0, found: 0, ...load(SAVE_KEY, 1, {}) };
 const saveSettings = () => save(SET_KEY, settings);
 const saveProgress = () => save(SAVE_KEY, progress);
@@ -51,7 +52,22 @@ const view = createView(), L = view.L;
 function resize() {
   c = makeCanvas(document.body, c);
   view.layout(c, win);
+  placeHome();
   dirty = true;
+}
+// the home screen lies on the picture: the title on the wall over the jar (inside it on a phone on its side), the
+// record under the jar's rim, the play button over the pile
+const title = document.querySelector('#home h1');
+title.setAttribute('aria-label', t('app.name'));
+title.replaceChildren(document.createElement('canvas'));
+function placeHome() {
+  const wall = L.by - L.awning, jar = H * L.u, st = $('home').style;
+  const [y, maxH, maxW] = L.side ? [L.by + jar * 0.15, jar * 0.24, W * L.u * 0.94] : [L.awning + wall / 2, wall * 0.92, Math.min(L.w - 20, W * L.u * 1.02)];
+  paintTitle(title.firstChild, t('app.name'), lang, maxW, maxH, c.dpr);
+  st.setProperty('--mid', L.bx + (W / 2) * L.u + 'px');
+  st.setProperty('--title-y', y + 'px');
+  st.setProperty('--best-y', L.by + (L.side ? jar * 0.36 : 28 * win.ui) + 'px');
+  st.setProperty('--play-y', L.by + jar * (L.side ? 0.62 : 0.56) + 'px');
 }
 initShell({ resize });
 

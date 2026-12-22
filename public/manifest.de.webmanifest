@@ -1,14 +1,14 @@
 {
-  "name": "Tierhaufen",
-  "short_name": "Tierhaufen",
-  "description": "Tierchen fallen lassen, gleiche verbinden: ohne Werbung, läuft offline",
+  "name": "Naschkatze",
+  "short_name": "Naschkatze",
+  "description": "Süßes fallen lassen, Gleiches verbinden: ohne Werbung, läuft offline",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

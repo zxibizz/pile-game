@@ -1,6 +1,6 @@
-// A player for the tests and for ?bot in the browser: where to let the held critter go.
+// A player for the tests and for ?bot in the browser: where to let the held sweet go.
 //
-// It looks straight down: if a critter of the same size lies open to the sky, it aims at it; otherwise at the deepest
+// It looks straight down: if a sweet of the same size lies open to the sky, it aims at it; otherwise at the deepest
 // place the held one fits into, bigger ones kept to the left. No look-ahead and no physics — an ordinary careful
 // player, not a strong one.
 import { W, H, radius } from './core.js';

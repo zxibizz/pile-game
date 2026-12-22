@@ -1,19 +1,20 @@
-# Pile Up (pile-game)
+# Sweet Tooth (pile-game)
 
-Drop the critters, merge the same ones: no ads, works offline.
+Drop the sweets, merge the same ones: no ads, works offline.
 
-A drop-and-merge game for the family: round critters fall into a jar. The held one follows the finger and is let go
-when the finger lifts; two of the same size that touch become one of the next size — chick, mouse, frog, bunny, cat,
-fox, pig, panda, lion, bear, whale; two whales vanish for a bonus. The run ends when something that has landed stays
-above the dashed line for a couple of seconds. Points: 1, 3, 6, 10 … for making the 2nd, 3rd, 4th … critter. The row
-under the jar shows the critters met so far. The run is saved at every drop and goes on after the page is closed.
+A drop-and-merge game for the family: round sweets fall into a jar. The held one follows the finger and is let go
+when the finger lifts; two of the same size that touch become one of the next size — drop, mint, chocolate, lime jelly,
+macaron, cookie, donut, cupcake, roll, pie, cake; two cakes vanish for a bonus. The run ends when something that has landed stays
+above the dashed line for a couple of seconds. Points: 1, 3, 6, 10 … for making the 2nd, 3rd, 4th … sweet. The row
+under the jar shows the sweets met so far. The run is saved at every drop and goes on after the page is closed.
 
 ## Layout
 
 - `public/` — the game, served as it is (no build step):
   - `core.js` — the rules, with no browser: the box, the physics of the discs (position-based, fixed steps), merging,
     the score, the end, saving a run;
-  - `critters.js` — the eleven faces, drawn with canvas paths; `view.js` — the layout and the drawing (a frame is
+  - `sweets.js` — the eleven sweets, drawn with canvas paths; `shop.js` — the shop around the jar and the title;
+    `gouache.js` — the paint they share; `view.js` — the layout and the drawing (a frame is
     drawn only while something moves); `sounds.js` — sounds; `client.js` — screens and input;
   - `bot.js` — a player for the tests and for `?bot` in the browser (`?seed=N` fixes the run); `hubnav.js` — the
     phone's "back" inside the games hub; `lang.js` and `lang/<code>.js` — the game's words in 13 languages;
@@ -24,7 +25,7 @@ under the jar shows the critters met so far. The run is saved at every drop and 
 - `test/` — `node --test test/*.test.js`: `core.test.js` (the rules, the physics at rest, the bot), `kit.test.js`
   comes from game-kit.
 - `e2e/play.py` — the game in Chromium (`pwpy e2e/play.py`), screenshots in `~/tmp/e2e/pile/`.
-- `tools/icons.py` — draws the icons with the game's own critters.
+- `tools/icons.py` — draws the icons with the game's own sweets.
 
 ## Develop
 

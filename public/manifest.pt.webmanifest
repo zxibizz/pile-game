@@ -1,14 +1,14 @@
 {
-  "name": "Montinho",
-  "short_name": "Montinho",
-  "description": "Solte os bichinhos, junte os iguais: sem anúncios, funciona offline",
+  "name": "Docinho",
+  "short_name": "Docinho",
+  "description": "Solte os doces, junte os iguais: sem anúncios, funciona offline",
   "lang": "pt",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

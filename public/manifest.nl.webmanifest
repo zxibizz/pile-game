@@ -1,14 +1,14 @@
 {
-  "name": "Op een hoop",
-  "short_name": "Op een hoop",
-  "description": "Laat de diertjes vallen, voeg dezelfde samen: geen reclame, werkt offline",
+  "name": "Zoetekauw",
+  "short_name": "Zoetekauw",
+  "description": "Laat het snoep vallen, voeg dezelfde samen: geen reclame, werkt offline",
   "lang": "nl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

@@ -1,4 +1,4 @@
-// The game's sounds, made of the kit's notes and knocks (kit/audio.js). A merge sings higher the bigger the critter.
+// The game's sounds, made of the kit's notes and knocks (kit/audio.js). A merge sings higher the bigger the sweet.
 import { note, burst, knock, semi, vary, haptic } from './kit/audio.js';
 
 const LADDER = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];   // pentatonic
@@ -27,7 +27,7 @@ export const sfx = {
     burst({ type: 'highpass', f0: 3000, q: 0.5, vol: 0.12, dur: 0.4 });
     haptic([20, 40, 20, 40, 30]);
   },
-  // a critter met for the first time
+  // a sweet met for the first time
   found() {
     for (const [i, n] of [7, 12, 16].entries()) note(semi(523, n), { type: 'sine', vol: 0.1, dur: 0.22, delay: 0.12 + i * 0.07 });
   },

@@ -1,14 +1,14 @@
 {
-  "name": "Mucchio",
-  "short_name": "Mucchio",
-  "description": "Lascia cadere gli animaletti, unisci quelli uguali: senza pubblicità, funziona offline",
+  "name": "Golosone",
+  "short_name": "Golosone",
+  "description": "Lascia cadere i dolci, unisci quelli uguali: senza pubblicità, funziona offline",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

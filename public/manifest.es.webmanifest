@@ -1,14 +1,14 @@
 {
-  "name": "Montoncito",
-  "short_name": "Montoncito",
-  "description": "Suelta los animalitos y junta los iguales: sin anuncios, funciona sin conexión",
+  "name": "Goloso",
+  "short_name": "Goloso",
+  "description": "Suelta los dulces y junta los iguales: sin anuncios, funciona sin conexión",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

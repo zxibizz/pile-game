@@ -5,7 +5,7 @@ import { Game, W, H, LINE, HOLD_Y, RADII, TOP, DT, OVER_TIME, COOLDOWN, TOP_BONU
 import { botMove } from '../public/bot.js';
 
 const run = (g, seconds) => { for (let i = 0; i < seconds / DT && !g.over; i++) g.step(); };
-// a critter of any size put straight into the box
+// a sweet of any size put straight into the box
 function put(g, level, x, y) {
   const cur = g.cur;
   g.cur = level; g.cool = 0;
@@ -24,14 +24,14 @@ function deepest(g) {
   return m;
 }
 
-test('sizes: each critter is bigger than the one before, the biggest takes half the box, the hand fits under the top', () => {
+test('sizes: each sweet is bigger than the one before, the biggest takes half the box, the hand fits under the top', () => {
   for (let i = 1; i < TOP; i++) assert.ok(RADII[i] > RADII[i - 1] * 1.1);
   assert.ok(RADII[TOP - 1] * 2 <= W * 0.5 + 1e-9);
   assert.ok(HOLD_Y - radius(DROPPABLE.length) > 0 && HOLD_Y + radius(DROPPABLE.length) < LINE);
   assert.deepEqual([2, 3, 4, 11].map(pointsFor), [1, 3, 6, 55]);
 });
 
-test('dropping: the hand keeps inside the walls, waits a moment between drops, and the same seed deals the same critters', () => {
+test('dropping: the hand keeps inside the walls, waits a moment between drops, and the same seed deals the same sweets', () => {
   const g = new Game(7), h = new Game(7);
   const first = g.cur, second = g.next;
   assert.ok(first >= 1 && first <= DROPPABLE.length);
@@ -107,7 +107,7 @@ test('physics: a pile comes to rest inside the box, nothing sunk into anything, 
   assert.ok(g.bodies.every((b) => b.landed));
 });
 
-test('physics: a critter rolls off a bigger one instead of balancing on it', () => {
+test('physics: a sweet rolls off a bigger one instead of balancing on it', () => {
   const g = new Game(1);
   put(g, 7, 5, H - radius(7));
   const b = put(g, 2, 5.4, H - 2 * radius(7) - radius(2) - 0.5);
@@ -125,7 +125,7 @@ test('physics: nothing is thrown out of the jar — not by a merge growing in a 
       g.step(); steps++;
       for (const b of g.bodies) {
         if (!b.landed) continue;
-        assert.ok(b.y - b.r > -0.5, `seed ${seed}: a critter at ${b.y.toFixed(2)} is leaving the jar`);
+        assert.ok(b.y - b.r > -0.5, `seed ${seed}: a sweet at ${b.y.toFixed(2)} is leaving the jar`);
         assert.ok(b.vy > -8, `seed ${seed}: thrown up at ${(-b.vy).toFixed(1)}`);
       }
       g.events.length = 0;
@@ -133,7 +133,7 @@ test('physics: nothing is thrown out of the jar — not by a merge growing in a 
   }
 });
 
-test('the end: a critter in the air above the line does not end the run', () => {
+test('the end: a sweet in the air above the line does not end the run', () => {
   const g = new Game(1);
   put(g, 6, 5, H - radius(6));
   const b = put(g, 3, 5, 1.5);
@@ -142,7 +142,7 @@ test('the end: a critter in the air above the line does not end the run', () => 
   assert.ok(!g.over);
 });
 
-test('the end: what has landed and stays above the line ends the run; a critter on its way down does not', () => {
+test('the end: what has landed and stays above the line ends the run; a sweet on its way down does not', () => {
   const g = new Game(1);
   // a column of different sizes up to above the line
   let y = H;

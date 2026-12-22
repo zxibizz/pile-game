@@ -1,6 +1,6 @@
-"""Draws the game's icons with the game's own critters (critters.js): pwpy tools/icons.py [game-kit checkout]
+"""Draws the game's icons with the game's own sweets (sweets.js): pwpy tools/icons.py [game-kit checkout]
 
-Three critters in a little pile on the game's background, full bleed (the icons are maskable: the picture keeps
+Three sweets in a little pile on the stripes of the awning, full bleed (the icons are maskable: the picture keeps
 inside the middle 80 %, which every launcher shape keeps). Writes public/icons/*.png.
 """
 import base64
@@ -14,17 +14,18 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 GAME = pathlib.Path(__file__).resolve().parents[1]
 JS = '''async ([size, inner]) => {
-  const { paint } = await import('./critters.js');
+  const { paint, paintLight } = await import('./sweets.js');
+  const { P, fill, dust } = await import('./gouache.js');
   const cv = document.createElement('canvas'); cv.width = cv.height = size;
   const ctx = cv.getContext('2d');
-  const bg = ctx.createLinearGradient(0, 0, 0, size);
-  bg.addColorStop(0, '#5a4792'); bg.addColorStop(1, '#2a2156');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
-  // [critter, x, y, radius, turn] in units of the inner square, from its middle
+  for (let i = 0; i < 6; i++) fill(ctx, P(`M${i * size / 6} 0h${size / 6 + 1}V${size}h${-size / 6 - 1}Z`), i % 2 ? '#fff6ea' : '#f3b3b8');
+  dust(ctx, P(`M0 0H${size}V${size}H0Z`), .5);
+  // [sweet, x, y, radius, turn] in units of the inner square, from its middle
   const u = (size * inner) / 2;
-  for (const [level, x, y, r, a] of [[1, -0.38, -0.5, 0.36, -0.2], [3, 0.5, -0.36, 0.44, 0.18], [5, -0.08, 0.32, 0.68, -0.06]]) {
-    ctx.save(); ctx.translate(size / 2 + x * u, size / 2 + y * u); ctx.rotate(a);
-    paint(ctx, level, r * u);
+  for (const [level, x, y, r, a] of [[7, -0.3, 0.22, 0.66, 0.3], [4, 0.62, 0.5, 0.39, 0.2], [2, 0.5, -0.32, 0.42, 0.2]]) {
+    ctx.save(); ctx.translate(size / 2 + x * u, size / 2 + y * u);
+    ctx.save(); ctx.rotate(a); paint(ctx, level, r * u, Math.max(1, size / 170)); ctx.restore();
+    paintLight(ctx, r * u);
     ctx.restore();
   }
   return cv.toDataURL('image/png');

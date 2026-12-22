@@ -1,9 +1,9 @@
-// The rules, with no browser: the box, the critters and their physics, merging, the score, the end of a run, saving.
+// The rules, with no browser: the box, the sweets and their physics, merging, the score, the end of a run, saving.
 //
-// A box W wide and H tall, y grows downwards, the floor is at y = H. A critter is a disc of one of TOP sizes. The
+// A box W wide and H tall, y grows downwards, the floor is at y = H. A sweet is a disc of one of TOP sizes. The
 // player lets the held one (`cur`) go from HOLD_Y at any x; two of the same size that touch become one of the next
 // size, where they met; two of the biggest vanish. The run ends when something that has already landed stays above
-// LINE for OVER_TIME seconds (lying on something: a critter in the air does not count).
+// LINE for OVER_TIME seconds (lying on something: a sweet in the air does not count).
 //
 // The physics is position-based: every step the discs move by their speed, overlaps are pushed apart (a few passes,
 // heavier discs move less), and the speed is what the disc really moved. Nothing bounces, piles stand still. A pass
@@ -18,7 +18,7 @@ export const TOP_BONUS = 100;
 const G = 42, ITER = 8, GROW = 0.14, MU = 0.5, MAX_V = 60, SLEEP_V2 = 0.02, STILL_STEPS = 90, TOUCH = 0.03, PUSH_V = 3.5;
 
 export const radius = (level) => RADII[level - 1];
-// points for making a critter of this size: 1, 3, 6, 10 …
+// points for making a sweet of this size: 1, 3, 6, 10 …
 export const pointsFor = (level) => (level * (level - 1)) / 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -61,7 +61,7 @@ export class Game {
     return 1;
   }
 
-  // where the held critter can hang
+  // where the held sweet can hang
   clampX(x, level = this.cur) { const r = radius(level); return clamp(x, r + 0.02, W - r - 0.02); }
   canDrop() { return !this.over && this.cool <= 0; }
 
@@ -144,7 +144,7 @@ export class Game {
       }
     }
 
-    // The speed is what the disc really moved — but being pushed out of an overlap must not throw it: a critter that
+    // The speed is what the disc really moved — but being pushed out of an overlap must not throw it: a sweet that
     // grows after a merge, or is squeezed in a tight pile, would shoot out of the jar. A push alone gives PUSH_V at most.
     for (const b of bs) {
       const before = Math.hypot(b.vx, b.vy);
@@ -187,7 +187,7 @@ export class Game {
       }
     }
 
-    // merges: each critter takes part in one a step
+    // merges: each sweet takes part in one a step
     let merged = false;
     for (const c of merges) {
       const { a, b } = c;
@@ -225,7 +225,7 @@ export class Game {
     } else this.danger = Math.max(0, this.danger - 2 * h);
   }
 
-  // the first touch of a critter is its landing
+  // the first touch of a sweet is its landing
   touch(b) {
     if (b.landed) return;
     b.landed = true;

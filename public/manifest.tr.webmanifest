@@ -1,14 +1,14 @@
 {
-  "name": "Yığın",
-  "short_name": "Yığın",
-  "description": "Hayvancıkları bırak, aynı olanları birleştir: reklamsız, çevrimdışı çalışır",
+  "name": "Tatlıcı",
+  "short_name": "Tatlıcı",
+  "description": "Tatlıları bırak, aynı olanları birleştir: reklamsız, çevrimdışı çalışır",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",

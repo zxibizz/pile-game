@@ -1,14 +1,14 @@
 {
-  "name": "와글와글",
-  "short_name": "와글와글",
-  "description": "동물을 떨어뜨려 같은 동물끼리 합쳐요. 광고 없이 오프라인에서도 됩니다",
+  "name": "달콤가게",
+  "short_name": "달콤가게",
+  "description": "간식을 떨어뜨려 같은 것끼리 합쳐요. 광고 없이 오프라인에서도 됩니다",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#4b3b7c",
-  "theme_color": "#4b3b7c",
+  "background_color": "#fbe3dc",
+  "theme_color": "#f3b3b8",
   "icons": [
     {
       "src": "icons/icon-192.png",
